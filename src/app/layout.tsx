@@ -62,6 +62,8 @@ export const metadata: Metadata = {
     'cafe sáng đà lạt',
   ],
   authors: [{ name: SITE_NAME }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   robots: {
     index: true,
     follow: true,
@@ -108,6 +110,7 @@ export default function RootLayout({
         <meta name="theme-color" content="#2c1a0e" />
         <meta name="geo.region" content="VN-35" />
         <meta name="geo.placename" content="Đà Lạt" />
+        <link rel="publisher" href={SITE_URL} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://images.unsplash.com" />
