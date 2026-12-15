@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -27,6 +28,39 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: HOME_DESCRIPTION,
+  keywords: [
+    'cà phê rang mộc là gì',
+    'arabica cầu đất',
+    'cách pha cold brew cam',
+    'bạc sỉu là gì',
+    'quán cà phê chill đà lạt',
+    'quán cà phê gần đây',
+    'quán cà phê yên tĩnh',
+    'cafe muối',
+    'cafe chồn',
+    'cafe pha máy',
+    'cafe đà lạt',
+    'cafe hoàng diệu',
+    'cafe muối đà lạt',
+    'cafe nguyên chất',
+    'cafe view đẹp',
+    'cafe kem muối',
+    'cafe đen đá',
+    'cacao nóng',
+    'tiramisu ly',
+    'trà dâu tằm',
+    'matcha latte đà lạt',
+    'sunset chill',
+    'cafe sân vườn',
+    'cafe chụp hình đẹp',
+    'cafe thư giãn',
+    'cafe mộc mạc',
+    'cafe cầu đất',
+    'cafe ngắm hoàng hôn',
+    'cafe đọc sách',
+    'cafe sáng',
+    'cafe sáng đà lạt',
+  ],
   authors: [{ name: SITE_NAME }],
   robots: {
     index: true,
@@ -104,27 +138,6 @@ export default function RootLayout({
             href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600&display=optional"
           />
         </noscript>
-        {/* Google tag (gtag.js) - loaded on idle to eliminate TBT and CPU blocking */}
-        <script
-          id="google-tag-init"
-          dangerouslySetInnerHTML={{
-            __html: `window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${gaId}');
-function loadGtag(){
-  if (window._gtagLoaded) return;
-  window._gtagLoaded = true;
-  var s = document.createElement('script');
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=${gaId}';
-  s.async = true;
-  document.head.appendChild(s);
-}
-var events = ['scroll', 'touchstart', 'mousemove', 'click', 'keydown'];
-events.forEach(function(e) { window.addEventListener(e, loadGtag, { passive: true, once: true }); });
-setTimeout(loadGtag, 7000);`,
-          }}
-        />
       </head>
       <body>
         <CartBookingProvider>
@@ -137,6 +150,7 @@ setTimeout(loadGtag, 7000);`,
           <MobileQuickActions />
           <BackToTop />
         </CartBookingProvider>
+        <GoogleAnalytics gaId={gaId} />
       </body>
     </html>
   );

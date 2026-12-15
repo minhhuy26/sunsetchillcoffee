@@ -115,6 +115,14 @@ export const cafeJsonLd = {
   sameAs: [
     'https://www.facebook.com/profile.php?id=61595926154194',
     'https://linktr.ee/SunsetChillCoffee',
+    'https://sunsetchillcafe.livejournal.com/401.html',
+    'https://x.com/SunsetChillzz/status/2117985913443934616?a=AP5yvbaHOtxrs9phC7M&s=20',
+    'https://www.threads.com/share/MGmr6WSQH',
+    'https://mastodon.social/@HuyNguyen123/117547034524861856',
+    'https://pin.it/7JDfZyyLK',
+    'https://qr.ae/pF6pY8',
+    'https://www.behance.net/nguynminhhuy5',
+    'https://sunsetchillcoffee.blogspot.com/2026/11/bat-tron-khoanh-khac-hoang-hon-tai_01299051472.html',
   ],
   address: {
     '@type': 'PostalAddress',
