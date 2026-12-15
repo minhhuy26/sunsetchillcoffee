@@ -233,6 +233,7 @@ export default function CartDrawer() {
                 <div className="booking-empty-actions">
                   <Link
                     href="/dat-ban"
+                    title="Đi đến trang đặt bàn Sunset Chill Café"
                     className="btn btn-sm"
                     id="btn-empty-book"
                     onClick={closeDrawer}
@@ -257,7 +258,7 @@ export default function CartDrawer() {
                   <div className="b-grid-row">
                     <span className="b-label">📞 Điện thoại:</span>
                     <strong className="b-val">
-                      <a href={`tel:${booking.phone}`}>{booking.phone}</a>
+                      <a href={`tel:${booking.phone}`} title={`Gọi số điện thoại ${booking.phone}`}>{booking.phone}</a>
                     </strong>
                   </div>
                   <div className="b-grid-row">

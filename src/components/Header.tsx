@@ -25,7 +25,12 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <Link href="/" className="logo" aria-label="Sunset Chill Café Đà Lạt Hoàng Diệu - Về trang chủ">
+      <Link
+        href="/"
+        className="logo"
+        aria-label="Sunset Chill Café Đà Lạt Hoàng Diệu - Về trang chủ"
+        title="Sunset Chill Café Đà Lạt - Về trang chủ"
+      >
         <svg
           className="logo-icon"
           viewBox="0 0 24 24"
@@ -75,6 +80,7 @@ export default function Header() {
             <Link
               key={link.href}
               href={link.href}
+              title={`${link.label} - Sunset Chill Café`}
               className={`nav-link ${isActive ? 'is-active' : ''}`}
               onClick={() => setIsMobileNavOpen(false)}
             >

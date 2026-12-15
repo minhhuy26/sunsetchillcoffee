@@ -4,7 +4,7 @@ import Link from 'next/link';
 export default function MobileQuickActions() {
   return (
     <aside className="mobile-quick-actions" aria-label="Thao tác nhanh trên di động">
-      <a href="tel:+84394728499" className="btn-call">
+      <a href="tel:+84394728499" className="btn-call" title="Gọi hotline Sunset Chill Café: 0394 728 499">
         <svg
           width="18"
           height="18"
@@ -20,7 +20,7 @@ export default function MobileQuickActions() {
         </svg>
         <span>Gọi quán</span>
       </a>
-      <Link href="/dat-ban" className="btn-book">
+      <Link href="/dat-ban" className="btn-book" title="Đặt bàn trực tuyến tại Sunset Chill Café">
         <svg
           width="18"
           height="18"

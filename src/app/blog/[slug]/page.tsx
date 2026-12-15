@@ -139,6 +139,7 @@ export default async function BlogPostPage({ params }: Props) {
               <img
                 src={r.image}
                 alt={r.heading}
+                title={r.heading}
                 width={480}
                 height={270}
                 style={{ width: '100%', height: '140px', objectFit: 'cover' }}
@@ -157,7 +158,7 @@ export default async function BlogPostPage({ params }: Props) {
                   {r.badge}
                 </span>
                 <h3 style={{ fontSize: '15px', lineHeight: 1.4, marginBottom: '8px' }}>
-                  <Link href={`/blog/${r.slug}`} style={{ color: 'inherit', textDecoration: 'none' }}>
+                  <Link href={`/blog/${r.slug}`} title={r.heading} style={{ color: 'inherit', textDecoration: 'none' }}>
                     {r.heading}
                   </Link>
                 </h3>
@@ -166,6 +167,7 @@ export default async function BlogPostPage({ params }: Props) {
                 </p>
                 <Link
                   href={`/blog/${r.slug}`}
+                  title={`Đọc tiếp: ${r.heading}`}
                   style={{
                     display: 'inline-block',
                     marginTop: '12px',

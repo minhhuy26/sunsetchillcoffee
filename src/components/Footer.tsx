@@ -18,7 +18,11 @@ export default function Footer() {
               📍 123 Đường Hoàng Diệu, Phường 5, TP. Đà Lạt<br />
               ⏰ T2–T6: 07:00 – 22:00 · T7–CN: 07:00 – 23:00<br />
               📞 Hotline:{' '}
-              <a href="tel:+84394728499" style={{ color: 'var(--mau-vang)', fontWeight: 700 }}>
+              <a
+                href="tel:+84394728499"
+                title="Gọi hotline Sunset Chill Café: 0394 728 499"
+                style={{ color: 'var(--mau-vang)', fontWeight: 700 }}
+              >
                 0394 728 499
               </a>
             </p>
@@ -28,11 +32,11 @@ export default function Footer() {
           <div className="footer-col">
             <p className="footer-heading">Khám Phá</p>
             <nav className="footer-nav" aria-label="Liên kết chân trang">
-              <Link href="/">Trang chủ</Link>
-              <Link href="/gioi-thieu">Về chúng mình</Link>
-              <Link href="/menu">Thực đơn &amp; Bảng giá</Link>
-              <Link href="/mon-noi-bat">Món Signature</Link>
-              <Link href="/khong-gian">Không gian quán</Link>
+              <Link href="/" title="Trang chủ Sunset Chill Café">Trang chủ</Link>
+              <Link href="/gioi-thieu" title="Giới thiệu về Sunset Chill Café">Về chúng mình</Link>
+              <Link href="/menu" title="Thực đơn và bảng giá Sunset Chill Café">Thực đơn &amp; Bảng giá</Link>
+              <Link href="/mon-noi-bat" title="Các món Signature tại Sunset Chill Café">Món Signature</Link>
+              <Link href="/khong-gian" title="Không gian quán Sunset Chill Café Đà Lạt">Không gian quán</Link>
             </nav>
           </div>
 
@@ -40,11 +44,11 @@ export default function Footer() {
           <div className="footer-col">
             <p className="footer-heading">Cẩm Nang &amp; Hẹn</p>
             <nav className="footer-nav" aria-label="Cẩm nang và liên hệ">
-              <Link href="/blog">Cẩm nang cà phê Đà Lạt</Link>
-              <Link href="/blog/ca-phe-rang-moc-da-lat-nguyen-chat">Cà phê rang mộc</Link>
-              <Link href="/blog/arabica-cau-dat-linh-hon-ca-phe-da-lat">Arabica Cầu Đất</Link>
-              <Link href="/dat-ban">Đặt bàn trực tuyến</Link>
-              <Link href="/dia-chi">Chỉ đường đến quán</Link>
+              <Link href="/blog" title="Cẩm nang cà phê Đà Lạt">Cẩm nang cà phê Đà Lạt</Link>
+              <Link href="/blog/ca-phe-rang-moc-da-lat-nguyen-chat" title="Cà phê rang mộc Đà Lạt nguyên chất">Cà phê rang mộc</Link>
+              <Link href="/blog/arabica-cau-dat-linh-hon-ca-phe-da-lat" title="Cà phê Arabica Cầu Đất Đà Lạt">Arabica Cầu Đất</Link>
+              <Link href="/dat-ban" title="Đặt bàn trực tuyến Sunset Chill Café">Đặt bàn trực tuyến</Link>
+              <Link href="/dia-chi" title="Địa chỉ và chỉ đường đến Sunset Chill Café">Chỉ đường đến quán</Link>
             </nav>
           </div>
 

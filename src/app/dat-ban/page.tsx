@@ -69,7 +69,7 @@ export default function DatBanPage() {
     <main id="noi-dung">
       <div className="article-page" style={{ maxWidth: '1080px' }}>
         <nav className="breadcrumb" aria-label="Đường dẫn trang">
-          <Link href="/">Trang chủ</Link>
+          <Link href="/" title="Về trang chủ Sunset Chill Café">Trang chủ</Link>
           <span className="sep">/</span>
           <span>Đặt bàn</span>
         </nav>
@@ -119,6 +119,7 @@ export default function DatBanPage() {
                 </p>
                 <a
                   href="tel:+84394728499"
+                  title="Gọi hotline đặt bàn Sunset Chill Café: 0394 728 499"
                   style={{
                     fontSize: '19px',
                     fontWeight: 700,
@@ -144,7 +145,7 @@ export default function DatBanPage() {
                       <h4>{booking.name} · {booking.guests} khách</h4>
                       <p>
                         Hẹn lúc <strong>{booking.time}</strong> ngày <strong>{booking.date}</strong> (SĐT:{' '}
-                        <a href={`tel:${booking.phone}`}>{booking.phone}</a>)
+                        <a href={`tel:${booking.phone}`} title={`Gọi số điện thoại ${booking.phone}`}>{booking.phone}</a>)
                       </p>
                     </div>
                     <div className="b-banner-right" style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
@@ -173,8 +174,8 @@ export default function DatBanPage() {
               <div className="preorder-callout-card" style={{ marginBottom: '20px' }}>
                 <strong>🛒 Bạn muốn quán chuẩn bị sẵn đồ uống khi đến?</strong>
                 <span>
-                  Thêm món vào giỏ hàng ở <Link href="/menu">trang Menu</Link> hoặc{' '}
-                  <Link href="/#mon-noi-bat">Trang chủ</Link>, rồi chọn <em>Đặt bàn &amp; Đặt trước món</em> — đồ uống sẽ được pha tươi và dọn sẵn ngay khi bạn tới!
+                  Thêm món vào giỏ hàng ở <Link href="/menu" title="Xem thực đơn Sunset Chill Café">trang Menu</Link> hoặc{' '}
+                  <Link href="/#mon-noi-bat" title="Xem món nổi bật tại Trang chủ">Trang chủ</Link>, rồi chọn <em>Đặt bàn &amp; Đặt trước món</em> — đồ uống sẽ được pha tươi và dọn sẵn ngay khi bạn tới!
                 </span>
               </div>
 

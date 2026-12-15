@@ -16,16 +16,16 @@ export default function NotFound() {
         Có thể đường dẫn đã đổi sau khi website chuyển sang địa chỉ sạch. Chọn một trang bên dưới để tiếp tục.
       </p>
       <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <Link href="/" className="btn">
+        <Link href="/" className="btn" title="Về trang chủ Sunset Chill Café">
           Trang chủ
         </Link>
-        <Link href="/menu" className="btn btn-outline">
+        <Link href="/menu" className="btn btn-outline" title="Xem thực đơn Sunset Chill Café">
           Menu
         </Link>
-        <Link href="/dat-ban" className="btn btn-outline">
+        <Link href="/dat-ban" className="btn btn-outline" title="Đặt bàn trực tuyến">
           Đặt bàn
         </Link>
-        <Link href="/dia-chi" className="btn btn-outline">
+        <Link href="/dia-chi" className="btn btn-outline" title="Xem địa chỉ 123 Hoàng Diệu, Đà Lạt">
           Địa chỉ
         </Link>
       </div>
