@@ -2,7 +2,19 @@ import React from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import JsonLd from '@/components/JsonLd';
 import { blogPosts, getBlogPostBySlug } from '@/data/blogPosts';
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  BUSINESS_ID,
+  DEFAULT_OG_IMAGE,
+  pageMetadata,
+  parseViDate,
+  SITE_LOGO_URL,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -19,38 +31,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getBlogPostBySlug(slug);
   if (!post) return {};
 
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://sunsetchillcoffee.vercel.app'))
-  ).replace(/\/+$/, '');
-  const url = `${baseUrl}/blog/${slug}`;
-
-  return {
+  const publishedIso = parseViDate(post.date);
+  const baseMeta = pageMetadata({
     title: post.title,
     description: post.description,
-    alternates: {
-      canonical: url,
-    },
+    path: `/blog/${slug}`,
+    image: post.image || DEFAULT_OG_IMAGE,
+    imageAlt: post.heading,
+    type: 'article',
+  });
+
+  return {
+    ...baseMeta,
     openGraph: {
+      ...baseMeta.openGraph,
       type: 'article',
-      locale: 'vi_VN',
-      url,
-      title: post.title,
-      description: post.description,
-      images: [
-        {
-          url: post.image || 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200',
-          width: 1200,
-          height: 675,
-          alt: post.heading,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.description,
-      images: [post.image || 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200'],
+      ...(publishedIso ? { publishedTime: `${publishedIso}T08:00:00+07:00` } : {}),
+      authors: [post.author || SITE_NAME],
     },
   };
 }
@@ -64,33 +61,35 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   const relatedPosts = blogPosts.filter((p) => p.slug !== slug).slice(0, 3);
-
-  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (vercelDomain ? `https://${vercelDomain}` : 'https://sunsetchillcoffee.vercel.app')
-  ).replace(/\/+$/, '');
-  const url = `${baseUrl}/blog/${slug}`;
+  const url = absoluteUrl(`/blog/${slug}`);
+  const publishedIso = parseViDate(post.date) || '2026-10-01';
+  const datePublished = `${publishedIso}T08:00:00+07:00`;
 
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
-    headline: post.title,
+    headline: post.heading,
     description: post.description,
-    image: [post.image],
-    datePublished: '2026-10-01T08:00:00+07:00',
-    dateModified: '2026-11-02T12:00:00+07:00',
+    image: [post.image || DEFAULT_OG_IMAGE],
+    datePublished,
+    dateModified: '2026-12-15T08:00:00+07:00',
+    inLanguage: 'vi-VN',
     author: {
-      '@type': 'Person',
-      name: post.author || 'Sunset Chill Barista Team',
+      '@type': 'Organization',
+      '@id': BUSINESS_ID,
+      name: post.author || SITE_NAME,
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Sunset Chill Café',
-      url: baseUrl,
+      '@id': BUSINESS_ID,
+      name: SITE_NAME,
+      url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
-        url: `${baseUrl}/favicon.svg`,
+        url: SITE_LOGO_URL,
+        width: 512,
+        height: 512,
       },
     },
     mainEntityOfPage: {
@@ -99,45 +98,16 @@ export default async function BlogPostPage({ params }: Props) {
     },
   };
 
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Trang chủ',
-        item: baseUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Cẩm nang',
-        item: `${baseUrl}/blog`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: post.heading,
-        item: url,
-      },
-    ],
-  };
+  const breadcrumbSchema = breadcrumbJsonLd([
+    { name: 'Trang chủ', path: '/' },
+    { name: 'Cẩm nang', path: '/blog' },
+    { name: post.heading, path: `/blog/${slug}` },
+  ]);
 
   return (
     <main id="noi-dung">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
-      {/* We inject the exact article content extracted from original HTML */}
-      <div
-        dangerouslySetInnerHTML={{ __html: post.content }}
-      />
+      <JsonLd data={[articleSchema, breadcrumbSchema]} />
+      <div dangerouslySetInnerHTML={{ __html: post.content }} />
 
       {/* Related posts section */}
       <section
@@ -169,8 +139,11 @@ export default async function BlogPostPage({ params }: Props) {
               <img
                 src={r.image}
                 alt={r.heading}
+                width={480}
+                height={270}
                 style={{ width: '100%', height: '140px', objectFit: 'cover' }}
                 loading="lazy"
+                decoding="async"
               />
               <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', flex: 1 }}>
                 <span

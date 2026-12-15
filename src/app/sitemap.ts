@@ -1,86 +1,72 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { blogPosts } from '@/data/blogPosts';
+import { SITE_URL, parseViDate } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
+const SITE_LAST_UPDATED = new Date('2026-12-15');
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-  const baseUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    (vercelDomain ? `https://${vercelDomain}` : 'https://sunsetchillcoffee.vercel.app')
-  ).replace(/\/+$/, '');
-  
-  const currentDate = new Date();
-
-  const blogSlugs = [
-    'ca-phe-rang-moc-da-lat-nguyen-chat',
-    'arabica-cau-dat-linh-hon-ca-phe-da-lat',
-    'bi-quyet-pha-cold-brew-cam-bergamot',
-    'ca-phe-kem-muoi-da-lat-ngon-kho-cuong',
-    'bac-siu-da-lat-thuc-uong-khoi-dau-ngay-moi',
-    'top-quan-cafe-yen-tinh-lam-viec-da-lat',
-    'quan-cafe-ngam-hoang-hon-suong-chieu-da-lat',
-    'quan-cafe-mo-som-da-lat-don-binh-minh',
-    'quan-cafe-am-cung-tu-tap-ban-be-da-lat',
-    'kham-pha-quan-cafe-duong-hoang-dieu-da-lat',
-  ];
-
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: `${baseUrl}/`,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
+      url: SITE_URL,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/gioi-thieu`,
-      lastModified: currentDate,
+      url: `${SITE_URL}/menu`,
+      lastModified: SITE_LAST_UPDATED,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/mon-noi-bat`,
-      lastModified: currentDate,
+      url: `${SITE_URL}/mon-noi-bat`,
+      lastModified: SITE_LAST_UPDATED,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/menu`,
-      lastModified: currentDate,
+      url: `${SITE_URL}/dat-ban`,
+      lastModified: SITE_LAST_UPDATED,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/khong-gian`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
+      url: `${SITE_URL}/dia-chi`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/dat-ban`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
+      url: `${SITE_URL}/khong-gian`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
     {
-      url: `${baseUrl}/dia-chi`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly',
-      priority: 0.9,
+      url: `${SITE_URL}/gioi-thieu`,
+      lastModified: SITE_LAST_UPDATED,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
     {
-      url: `${baseUrl}/blog`,
-      lastModified: currentDate,
+      url: `${SITE_URL}/blog`,
+      lastModified: SITE_LAST_UPDATED,
       changeFrequency: 'weekly',
-      priority: 0.9,
+      priority: 0.8,
     },
   ];
 
-  const blogPages: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
-    url: `${baseUrl}/blog/${slug}`,
-    lastModified: currentDate,
-    changeFrequency: 'monthly',
-    priority: 0.8,
-  }));
+  const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => {
+    const isoDate = parseViDate(post.date);
+    return {
+      url: `${SITE_URL}/blog/${post.slug}`,
+      lastModified: isoDate ? new Date(isoDate) : SITE_LAST_UPDATED,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    };
+  });
 
   return [...staticPages, ...blogPages];
 }

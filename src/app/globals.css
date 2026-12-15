@@ -1923,7 +1923,8 @@ address.thong-tin {
   line-height: 1.6;
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-col .footer-heading {
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
@@ -1935,7 +1936,8 @@ address.thong-tin {
   padding-bottom: 10px;
 }
 
-.footer-col h4::after {
+.footer-col h4::after,
+.footer-col .footer-heading::after {
   content: "";
   position: absolute;
   bottom: 0;
@@ -2269,7 +2271,8 @@ address.thong-tin {
     text-align: center;
   }
 
-  .footer-col h4::after {
+  .footer-col h4::after,
+  .footer-col .footer-heading::after {
     left: 50%;
     transform: translateX(-50%);
   }

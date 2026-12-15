@@ -9,8 +9,10 @@ export const SITE_URL = (
 
 export const SITE_NAME = 'Sunset Chill Café';
 export const SITE_TAGLINE = 'Quán cà phê chill Đà Lạt';
-export const DEFAULT_OG_IMAGE =
-  'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200';
+export const BUSINESS_ID = `${SITE_URL}/#cafe`;
+export const SITE_LOGO_URL = `${SITE_URL}/images/logo-512.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/hero-bg.webp`;
+
 export const PHONE_DISPLAY = '0394 728 499';
 export const PHONE_E164 = '+84394728499';
 export const EMAIL = 'hello@sunsetchill.cafe';
@@ -18,9 +20,9 @@ export const STREET_ADDRESS = '123 Đường Hoàng Diệu, Phường 5';
 export const LOCALITY = 'Đà Lạt';
 export const REGION = 'Lâm Đồng';
 
-export const HOME_TITLE = 'Quán cà phê chill Đà Lạt | Sunset Chill Café';
+export const HOME_TITLE = 'Quán Cà Phê Chill Đà Lạt | Sunset Chill Café';
 export const HOME_DESCRIPTION =
-  'Sunset Chill Café tại 123 Hoàng Diệu, Đà Lạt: cà phê rang mộc Arabica Cầu Đất, bạc sỉu, cafe kem muối, cold brew cam. Mở cửa 7h–22h, đặt bàn miễn phí.';
+  'Sunset Chill Café tại 123 Hoàng Diệu, Đà Lạt: cà phê Arabica Cầu Đất rang mộc, bạc sỉu, cafe kem muối, cold brew cam. Mở cửa 7h–22h, đặt bàn miễn phí.';
 
 export function absoluteUrl(path = '/'): string {
   if (!path || path === '/') return SITE_URL;
@@ -34,6 +36,7 @@ export function pageMetadata({
   image = DEFAULT_OG_IMAGE,
   imageAlt = 'Không gian Sunset Chill Café Đà Lạt',
   type = 'website',
+  absoluteTitle = false,
 }: {
   title: string;
   description: string;
@@ -41,31 +44,29 @@ export function pageMetadata({
   image?: string;
   imageAlt?: string;
   type?: 'website' | 'article';
+  absoluteTitle?: boolean;
 }): Metadata {
   const url = absoluteUrl(path);
+  const socialTitle = absoluteTitle || title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 
   return {
-    title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
-      canonical: path,
-      languages: {
-        vi: url,
-        'x-default': url,
-      },
+      canonical: url,
     },
     openGraph: {
       type,
       locale: 'vi_VN',
       url,
       siteName: SITE_NAME,
-      title,
+      title: socialTitle,
       description,
       images: [{ url: image, width: 1200, height: 675, alt: imageAlt }],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: socialTitle,
       description,
       images: [image],
     },
@@ -77,3 +78,70 @@ export function parseViDate(value: string): string | undefined {
   if (!match) return undefined;
   return `${match[3]}-${match[2]}-${match[1]}`;
 }
+
+export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export const cafeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CafeOrCoffeeShop',
+  '@id': BUSINESS_ID,
+  name: SITE_NAME,
+  alternateName: 'Sunset Chill',
+  description:
+    'Quán cà phê rang mộc tại 123 Hoàng Diệu, Đà Lạt: Arabica Cầu Đất, bạc sỉu, cafe kem muối, cold brew cam và không gian gỗ ấm ngắm hoàng hôn.',
+  url: SITE_URL,
+  telephone: PHONE_E164,
+  email: EMAIL,
+  image: DEFAULT_OG_IMAGE,
+  logo: {
+    '@type': 'ImageObject',
+    url: SITE_LOGO_URL,
+    width: 512,
+    height: 512,
+  },
+  priceRange: '15.000đ - 45.000đ',
+  servesCuisine: ['Cà phê', 'Trà', 'Bánh ngọt'],
+  sameAs: [
+    'https://www.facebook.com/profile.php?id=61595926154194',
+    'https://linktr.ee/SunsetChillCoffee',
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: STREET_ADDRESS,
+    addressLocality: LOCALITY,
+    addressRegion: REGION,
+    addressCountry: 'VN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 11.9404,
+    longitude: 108.4583,
+  },
+  hasMap: 'https://www.google.com/maps/search/?api=1&query=123+Ho%C3%A0ng+Di%E1%BB%87u,+Ph%C6%B0%E1%BB%9Dng+5,+%C4%90%C3%A0+L%E1%BA%A1t,+L%C3%A2m+%C4%90%E1%BB%93ng',
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '07:00',
+      closes: '22:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday', 'Sunday'],
+      opens: '07:00',
+      closes: '23:00',
+    },
+  ],
+  menu: absoluteUrl('/menu'),
+};

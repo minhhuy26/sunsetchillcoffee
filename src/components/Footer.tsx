@@ -15,8 +15,8 @@ export default function Footer() {
               Nơi để bạn chậm lại và tận hưởng — cà phê rang mộc, không gian gỗ ấm và view sương chiều Đà Lạt.
             </p>
             <p style={{ fontSize: '14px', color: '#baa495', lineHeight: 1.6 }}>
-              📍 123 Hoàng Diệu, P.5, TP. Đà Lạt<br />
-              ⏰ Mở cửa: 07:00 – 22:00 (Hàng ngày)<br />
+              📍 123 Đường Hoàng Diệu, Phường 5, TP. Đà Lạt<br />
+              ⏰ T2–T6: 07:00 – 22:00 · T7–CN: 07:00 – 23:00<br />
               📞 Hotline:{' '}
               <a href="tel:+84394728499" style={{ color: 'var(--mau-vang)', fontWeight: 700 }}>
                 0394 728 499
@@ -26,7 +26,7 @@ export default function Footer() {
 
           {/* Col 2: Navigation */}
           <div className="footer-col">
-            <h4>Khám Phá</h4>
+            <p className="footer-heading">Khám Phá</p>
             <nav className="footer-nav" aria-label="Liên kết chân trang">
               <Link href="/">Trang chủ</Link>
               <Link href="/gioi-thieu">Về chúng mình</Link>
@@ -38,7 +38,7 @@ export default function Footer() {
 
           {/* Col 3: Dịch vụ & Cẩm nang */}
           <div className="footer-col">
-            <h4>Cẩm Nang &amp; Hẹn</h4>
+            <p className="footer-heading">Cẩm Nang &amp; Hẹn</p>
             <nav className="footer-nav" aria-label="Cẩm nang và liên hệ">
               <Link href="/blog">Cẩm nang cà phê Đà Lạt</Link>
               <Link href="/blog/ca-phe-rang-moc-da-lat-nguyen-chat">Cà phê rang mộc</Link>
@@ -50,7 +50,7 @@ export default function Footer() {
 
           {/* Col 4: Social Entity & Technical Links */}
           <div className="footer-col">
-            <h4>Kết Nối Mạng Xã Hội</h4>
+            <p className="footer-heading">Kết Nối Mạng Xã Hội</p>
             <p style={{ fontSize: '13.5px', color: '#baa495', marginBottom: '14px' }}>
               Theo dõi chúng mình trên các nền tảng chính thức:
             </p>
